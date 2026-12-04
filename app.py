@@ -8,9 +8,14 @@ def proximamente():
     st.write("Aquí irá la siguiente opción.")
 
 
-paginas = [
-    st.Page("vistas/centro_costos.py", title="Centro de Costos", icon="🏢", default=True),
-    st.Page(proximamente, title="Próximamente", icon="🚧"),
-]
+paginas = {
+    "Opciones": [
+        st.Page("vistas/centro_costos.py", title="Centro de Costos", icon="🏢", default=True),
+    ],
+    "Tareo": [
+        st.Page("vistas/tareo.py", title="1. Consolidado de cierre", icon="🗓️"),
+        st.Page("vistas/tareo_diferencias.py", title="2. Diferencias", icon="🔍"),
+    ],
+}
 
-st.navigation({"Opciones": paginas}).run()
+st.navigation(paginas).run()
