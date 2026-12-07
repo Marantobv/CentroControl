@@ -4,7 +4,6 @@ from io import BytesIO
 import streamlit as st
 
 from logica.diferencias import generar_diferencias
-from logica.tareo import listar_hojas
 
 st.title("🔍 Diferencias de tareo")
 st.subheader("Módulo 2 · Precierre vs Cierre")
@@ -12,21 +11,8 @@ st.write("Compara el Precierre con el Cierre y descarga el reporte de diferencia
 
 # ---------------- 1. Precierre
 pre = st.file_uploader("1. Archivo de Precierre", type="xlsx", key="dif_pre")
-hoja_pre = None
-if pre:
-    try:
-        hojas = listar_hojas(pre)
-    except ValueError as e:
-        hojas = []
-        st.error(str(e))
-    if len(hojas) > 1:
-        por_defecto = next((i for i, h in enumerate(hojas) if h.strip().lower() == "tareo"), 0)
-        hoja_pre = st.radio(
-            "Hoja del Precierre", hojas, index=por_defecto, horizontal=True, key=f"dif_hoja_{pre.file_id}"
-        )
-    elif hojas:
-        hoja_pre = hojas[0]
-        st.info(f"El Precierre solo tiene la hoja '{hoja_pre}'. Se usará esa.")
+
+hoja_pre = "Tareo" if pre else None  # el Precierre siempre se lee de la hoja Tareo
 
 # ---------------- 2. Cierre (el generado en el módulo 1 o uno subido)
 previo = st.session_state.get("tareo_resultado")  # (excel, resumen) del módulo 1
